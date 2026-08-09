@@ -21,9 +21,8 @@ import {
 import { categories } from "@/data/categories";
 import { type Product, bestSellerProducts, featuredProducts, newArrivalProducts, products, seasonalProducts } from "@/data/products";
 import { services } from "@/data/services";
-import { testimonials } from "@/data/testimonials";
 import { blogs } from "@/data/blogs";
-import { CategoryCard, ProductCard, SectionHeading, StarRating } from "@/components/FreshiraUI";
+import { CategoryCard, ProductCard, SectionHeading } from "@/components/FreshiraUI";
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const spring = { type: "spring", stiffness: 90, damping: 18 } as const;
@@ -32,70 +31,70 @@ const journeySteps = [
   {
     number: "01",
     title: "Farmers & Soil",
-    description: "Sourced directly from 500+ verified organic & regional growers.",
+    description: "Source relationships are coordinated through a technology-enabled supply network.",
     icon: Sprout,
-    badge: "Direct Sourcing"
+    badge: "Source Network"
   },
   {
     number: "02",
     title: "Procurement",
-    description: "Fair-trade farm gate collection with zero middleman markups.",
+    description: "Procurement is coordinated with visibility across the supply chain.",
     icon: PackageCheck,
-    badge: "Fair Price"
+    badge: "Procurement"
   },
   {
     number: "03",
     title: "Quality Audit",
-    description: "3-layer purity & freshness testing at regional collection hubs.",
+    description: "Product quality requirements are reviewed as part of the sourcing process.",
     icon: ShieldCheck,
-    badge: "Lab Checked"
+    badge: "Quality Review"
   },
   {
     number: "04",
     title: "Climate Storage",
-    description: "Humidity-controlled atmospheric hubs locking in peak nutrition.",
+    description: "Storage and handling are coordinated according to product requirements.",
     icon: Building2,
-    badge: "Cold Storage"
+    badge: "Product Care"
   },
   {
     number: "05",
     title: "Smart Logistics",
-    description: "GPS-tracked cold transport routes with real-time temperature monitoring.",
+    description: "Logistics coordination supports the movement of products to their destination.",
     icon: Truck,
-    badge: "Cold Chain"
+    badge: "Logistics"
   },
   {
     number: "06",
     title: "Doorstep Fresh",
-    description: "Hand-curated packaging delivered directly to your home kitchen.",
+    description: "Order requests are coordinated with the Freshira support team.",
     icon: ShoppingBag,
-    badge: "Same Day"
+    badge: "Order Support"
   }
 ];
 
 const impactStats = [
   {
-    value: "100+",
-    title: "Fresh Harvest Items",
-    subtitle: "Organic produce & everyday kitchen staples",
+    value: "Current",
+    title: "Freshira catalogue",
+    subtitle: "Fresh produce and everyday kitchen essentials",
     icon: Sprout
   },
   {
-    value: "25+",
-    title: "Produce Categories",
-    subtitle: "From native heirloom fruits to cold-pressed oils",
+    value: "20",
+    title: "Product categories",
+    subtitle: "From fresh produce to pantry essentials",
     icon: Layers
   },
   {
-    value: "100%",
-    title: "Farm-Connected",
-    subtitle: "Direct grower network for true origin transparency",
+    value: "B2B",
+    title: "Supply model",
+    subtitle: "Technology-enabled agri-commerce and supply chain",
     icon: CheckCircle2
   },
   {
-    value: "< 24h",
-    title: "Farm-to-Door Transit",
-    subtitle: "Temperature-monitored rapid supply chain",
+    value: "Email",
+    title: "Order support",
+    subtitle: "Requests coordinated at support@freshira.com",
     icon: Clock
   }
 ];
@@ -345,7 +344,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Modern Luxury Impact & Metric Showcase Section */}
+      {/* Freshira capabilities */}
       <section ref={statsRef} className="section-py">
         <div className="container">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-[#0B1E14] p-8 text-white sm:p-14 shadow-2xl border border-brand-900/80">
@@ -403,28 +402,6 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-py bg-brand-100/20">
-        <div className="container">
-          <SectionHeading eyebrow="Community voices" title="Good food has a way of bringing people together" />
-          <div className="grid gap-5 md:grid-cols-3">
-            {testimonials.slice(0, 3).map((testimonial) => (
-              <article key={testimonial.id} className="rounded-[1.4rem] border border-brand-100 bg-card p-6 shadow-soft">
-                <StarRating rating={testimonial.rating} />
-                <p className="mt-6 font-display text-xl leading-8 text-brand-900">“{testimonial.text}”</p>
-                <div className="mt-8 flex items-center gap-3 border-t border-brand-100 pt-5">
-                  <img src={`https://i.pravatar.cc/80?u=${testimonial.avatarSeed}`} alt="" className="h-10 w-10 rounded-full" />
-                  <div>
-                    <p className="text-sm font-bold text-brand-950">{testimonial.name}</p>
-                    <p className="text-xs text-muted-foreground">{testimonial.role} · Demo identity</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Blog & Journal */}
       <section className="section-py">
         <div className="container grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
@@ -468,16 +445,19 @@ export default function Index() {
             </p>
           </div>
           <div className="rounded-[1.5rem] bg-white/10 p-2 backdrop-blur">
-            <div className="flex rounded-[1.15rem] bg-card p-2">
+            <form action="mailto:support@freshira.com" method="post" encType="text/plain" className="flex rounded-[1.15rem] bg-card p-2">
               <input
+                name="email"
+                type="email"
+                required
                 aria-label="Email address"
                 placeholder="Your email address"
                 className="min-w-0 flex-1 rounded-xl bg-transparent px-4 text-sm text-brand-950 outline-none placeholder:text-brand-400"
               />
-              <button className="rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-bold text-brand-950 transition hover:bg-gold-300 shadow-sm">
+              <button type="submit" className="rounded-xl bg-gold-400 px-6 py-3.5 text-sm font-bold text-brand-950 transition hover:bg-gold-300 shadow-sm">
                 Subscribe
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </section>

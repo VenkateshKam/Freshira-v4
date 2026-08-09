@@ -23,7 +23,6 @@ import {
   ProductDetailsPage,
   ProductsPage,
   ServicesPage,
-  TestimonialsPage,
 } from "./pages/FreshiraPages";
 import { PolicyPage } from "./pages/PolicyPage";
 import { WishlistPage } from "./pages/WishlistPage";
@@ -52,7 +51,6 @@ const App = () => (
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/faq" element={<FAQPage />} />
-              <Route path="/testimonials" element={<TestimonialsPage />} />
               <Route path="/careers" element={<CareersPage />} />
               <Route path="/privacy-policy" element={<PolicyPage />} />
               <Route path="/terms-and-conditions" element={<PolicyPage />} />
