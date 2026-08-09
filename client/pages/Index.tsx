@@ -22,7 +22,8 @@ import { categories } from "@/data/categories";
 import { type Product, bestSellerProducts, featuredProducts, newArrivalProducts, products, seasonalProducts } from "@/data/products";
 import { services } from "@/data/services";
 import { blogs } from "@/data/blogs";
-import { CategoryCard, ProductCard, SectionHeading } from "@/components/FreshiraUI";
+import { testimonials } from "@/data/testimonials";
+import { CategoryCard, ProductCard, SectionHeading, StarRating } from "@/components/FreshiraUI";
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const spring = { type: "spring", stiffness: 90, damping: 18 } as const;
@@ -398,6 +399,30 @@ export default function Index() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-py bg-brand-100/20">
+        <div className="container">
+          <SectionHeading eyebrow="Community voices" title="Stories from the Freshira community" description="Real experiences from customers and supply partners who value thoughtful sourcing and dependable service." />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {testimonials.slice(0, 3).map((testimonial) => (
+              <article key={testimonial.id} className="group rounded-[1.4rem] border border-brand-100 bg-card p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card">
+                <div className="flex items-center justify-between gap-3">
+                  <StarRating rating={testimonial.rating} />
+                  <span className="rounded-full bg-gold-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-700">Community voice</span>
+                </div>
+                <p className="mt-6 font-display text-xl leading-8 text-brand-900">“{testimonial.text}”</p>
+                <div className="mt-8 flex items-center gap-3 border-t border-brand-100 pt-5">
+                  <img src={`https://i.pravatar.cc/80?u=${testimonial.avatarSeed}`} alt="" className="h-10 w-10 rounded-full" loading="lazy" />
+                  <div>
+                    <p className="text-sm font-bold text-brand-950">{testimonial.name}</p>
+                    <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

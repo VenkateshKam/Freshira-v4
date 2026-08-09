@@ -13,7 +13,7 @@ const navItems = [
 ] as const;
 
 const footerColumns = [
-  { title: "Discover", links: [["Our story", "/about"], ["Catalogue", "/products"], ["Categories", "/categories"], ["Services", "/services"]] },
+  { title: "Discover", links: [["Our story", "/about"], ["Catalogue", "/products"], ["Categories", "/categories"], ["Services", "/services"], ["Customer stories", "/testimonials"]] },
   { title: "Legal", links: [["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms-and-conditions"], ["Refund Policy", "/refund-policy"], ["Return Policy", "/return-policy"], ["Shipping Policy", "/shipping-policy"], ["Cancellation Policy", "/cancellation-policy"], ["Cookie Policy", "/cookie-policy"], ["Disclaimer", "/disclaimer"]] },
   { title: "Support", links: [["Contact Us", "/contact"], ["Frequently Asked Questions", "/faq"], ["Careers", "/careers"]] },
 ] as const;
