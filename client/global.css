@@ -170,6 +170,11 @@
   }
 }
 
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-18px); opacity: .25; }
+  50% { transform: translateX(18px); opacity: .8; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
