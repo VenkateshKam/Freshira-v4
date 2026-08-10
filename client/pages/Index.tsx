@@ -81,7 +81,7 @@ const impactStats = [
     icon: Sprout
   },
   {
-    value: "20",
+    value: "25",
     title: "Product categories",
     subtitle: "From fresh produce to pantry essentials",
     icon: Layers

@@ -27,6 +27,11 @@ const categoryImageMap: Record<string, string> = {
   "frozen-foods": "https://images.pexels.com/photos/7146785/pexels-photo-7146785.jpeg?auto=compress&cs=tinysrgb&w=900",
   "health-foods": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85",
   "farm-produce": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85",
+  "pulses": "https://images.pexels.com/photos/7090156/pexels-photo-7090156.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "snacks": "https://images.pexels.com/photos/19993431/pexels-photo-19993431.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "household-essentials": "https://images.pexels.com/photos/10760874/pexels-photo-10760874.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "personal-care": "https://images.pexels.com/photos/19522722/pexels-photo-19522722.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "cleaning-products": "https://images.pexels.com/photos/28921817/pexels-photo-28921817.jpeg?auto=compress&cs=tinysrgb&w=900",
 };
 
 const categorySeed: Category[] = [
@@ -168,6 +173,41 @@ const categorySeed: Category[] = [
     name: "Farm Produce",
     description: "Bulk farm produce sourced directly from growers.",
     icon: "Tractor",
+    image: "",
+  },
+  {
+    slug: "pulses",
+    name: "Pulses",
+    description: "Everyday lentils and legumes for home cooking.",
+    icon: "Bean",
+    image: "",
+  },
+  {
+    slug: "snacks",
+    name: "Snacks",
+    description: "Savory snacks and convenient bites for every pantry.",
+    icon: "Cookie",
+    image: "",
+  },
+  {
+    slug: "household-essentials",
+    name: "Household Essentials",
+    description: "Practical everyday essentials for a well-kept home.",
+    icon: "Home",
+    image: "",
+  },
+  {
+    slug: "personal-care",
+    name: "Personal Care",
+    description: "Daily personal-care staples for the whole household.",
+    icon: "Smile",
+    image: "",
+  },
+  {
+    slug: "cleaning-products",
+    name: "Cleaning Products",
+    description: "Cleaning essentials for fresh, comfortable spaces.",
+    icon: "Sparkles",
     image: "",
   },
 ];
