@@ -195,6 +195,11 @@
   50% { transform: translateY(calc(-50% + 5px)) rotate(-2deg); }
 }
 
+@keyframes lineDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); opacity: .45; }
+  50% { transform: translate3d(0, -3px, 0) rotate(3deg); opacity: .8; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

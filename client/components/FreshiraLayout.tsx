@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUp, Heart, Leaf, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Apple, ArrowUp, Banana, Carrot, Cherry, Citrus, Grape, Heart, Leaf, Menu, Salad, Search, ShoppingBag, Sprout, Wheat, X } from "lucide-react";
 import { useStore } from "@/context/store-context";
 
 const navItems = [
@@ -23,8 +23,8 @@ export function Logo({ inverse = false }: { inverse?: boolean }) {
 }
 
 function NavLinks({ mobile = false, close }: { mobile?: boolean; close?: () => void }) {
-  return <nav className={mobile ? "grid gap-1" : "hidden items-center gap-0.5 rounded-full border border-brand-100/80 bg-white/85 p-1.5 shadow-soft lg:flex"} aria-label="Primary navigation">
-    {navItems.map(([label, path]) => <NavLink key={path} to={path} onClick={close} className={({ isActive }) => `rounded-full px-3.5 py-2.5 text-xs font-bold transition ${isActive ? "bg-brand-950 text-white shadow-sm" : "text-brand-800 hover:bg-brand-50 hover:text-primary"}`}>{label}</NavLink>)}
+  return <nav className={mobile ? "grid gap-1" : "hidden items-center gap-0.5 rounded-full border border-black/15 bg-black/[0.04] p-1.5 shadow-soft lg:flex"} aria-label="Primary navigation">
+    {navItems.map(([label, path]) => <NavLink key={path} to={path} onClick={close} className={({ isActive }) => `rounded-full px-3.5 py-2.5 text-xs font-bold transition ${isActive ? "bg-brand-950 text-white shadow-sm" : "text-black/75 hover:bg-black/5 hover:text-black"}`}>{label}</NavLink>)}
   </nav>;
 }
 
@@ -34,12 +34,15 @@ export function Header() {
   const location = useLocation();
   useEffect(() => setOpen(false), [location.pathname]);
 
-  return <header className="sticky top-0 z-50 relative overflow-hidden border-b border-brand-100/80 bg-[#FAF8F5]/90 backdrop-blur-xl">
-    <span aria-hidden="true" className="pointer-events-none absolute -left-16 top-1/2 h-24 w-40 -translate-y-1/2 rounded-full bg-primary/5 blur-2xl animate-[pulse_5s_ease-in-out_infinite]" />
-    <span aria-hidden="true" className="pointer-events-none absolute right-[18%] top-0 h-px w-24 bg-gradient-to-r from-transparent via-gold-400/70 to-transparent animate-[shimmer_6s_ease-in-out_infinite]" />
-    <span aria-hidden="true" className="pointer-events-none absolute left-[7%] top-1/2 h-12 w-12 -translate-y-1/2 rounded-[58%_42%_52%_48%] border border-primary/20 bg-primary/5 rotate-[-18deg] animate-[floatLeaf_7s_ease-in-out_infinite]" />
-    <img aria-hidden="true" src="https://images.pexels.com/photos/13576426/pexels-photo-13576426.jpeg?auto=compress&cs=tinysrgb&w=520" className="pointer-events-none absolute -right-12 top-1/2 h-32 w-48 -translate-y-1/2 rounded-[55%_45%_52%_48%] object-cover opacity-[0.11] blur-[1px] saturate-75 animate-[floatCrop_11s_ease-in-out_infinite]" />
-    <img aria-hidden="true" src="https://images.pexels.com/photos/36332091/pexels-photo-36332091.jpeg?auto=compress&cs=tinysrgb&w=360" className="pointer-events-none absolute right-[28%] top-0 h-16 w-16 rounded-full object-cover opacity-[0.08] mix-blend-multiply animate-[floatLeaf_9s_ease-in-out_infinite_reverse]" />
+  return <header className="sticky top-0 z-50 relative overflow-hidden border-y border-black/15 bg-[#FAF8F5]/95 shadow-[0_8px_32px_-24px_rgba(0,0,0,.55)] backdrop-blur-xl">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden items-center justify-between px-3 text-black/50 md:flex lg:px-8">
+      {[Apple, Banana, Grape, Cherry, Carrot, Wheat, Citrus, Salad, Sprout].map((Icon, index) => <Icon key={index} size={index % 2 ? 22 : 25} strokeWidth={1.25} className="animate-[lineDrift_12s_ease-in-out_infinite]" style={{ animationDelay: `${index * 360}ms` }} />)}
+    </div>
+    <div aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 z-0 flex -translate-y-1/2 items-center gap-2 text-black/45 md:hidden">
+      <Leaf size={18} strokeWidth={1.25} className="animate-[lineDrift_10s_ease-in-out_infinite]" />
+      <Apple size={20} strokeWidth={1.25} className="animate-[lineDrift_12s_ease-in-out_infinite_reverse]" />
+      <Sprout size={18} strokeWidth={1.25} className="animate-[lineDrift_9s_ease-in-out_infinite]" />
+    </div>
     <div className="container relative z-10 flex h-[76px] items-center justify-between gap-4"><Logo /><NavLinks /><div className="flex items-center gap-1"><Link to="/products" className="grid h-10 w-10 place-items-center rounded-full text-brand-800 transition hover:bg-brand-100 hover:text-primary" aria-label="Search products"><Search size={18} /></Link><Link to="/wishlist" className="relative grid h-10 w-10 place-items-center rounded-full text-brand-800 transition hover:bg-brand-100 hover:text-primary" aria-label="Wishlist"><Heart size={18} /><span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-400 px-1 text-[9px] font-bold text-brand-950">{wishlist.length}</span></Link><Link to="/cart" className="relative grid h-10 w-10 place-items-center rounded-full bg-primary text-white shadow-sm transition hover:bg-brand-700" aria-label="Cart"><ShoppingBag size={17} /><span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold-400 px-1 text-[9px] font-bold text-brand-950">{cartCount}</span></Link><button type="button" onClick={() => setOpen((value) => !value)} className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-brand-200 text-brand-800 lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>{open ? <X size={18} /> : <Menu size={19} />}</button></div></div>
     {open && <div className="border-t border-brand-100 bg-[#FAF8F5] px-4 py-4 shadow-card lg:hidden"><NavLinks mobile close={() => setOpen(false)} /><Link to="/contact" onClick={() => setOpen(false)} className="mt-3 block rounded-full bg-primary px-4 py-3 text-center text-sm font-bold text-white">Talk to Freshira</Link></div>}
   </header>;
