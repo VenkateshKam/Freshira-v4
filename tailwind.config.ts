@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["DM Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        logo: ["Cormorant Garamond", "Fraunces", "serif"],
         display: [
           "Fraunces",
           "DM Sans",

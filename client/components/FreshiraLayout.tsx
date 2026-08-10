@@ -19,7 +19,7 @@ const footerColumns = [
 ] as const;
 
 export function Logo({ inverse = false }: { inverse?: boolean }) {
-  return <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Freshira home"><span className={`relative grid h-10 w-10 place-items-center rounded-2xl shadow-soft transition duration-300 group-hover:-rotate-6 ${inverse ? "bg-gold-400 text-brand-950" : "bg-primary text-white"}`}><Leaf size={20} strokeWidth={2.5} /><span className={`absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full ${inverse ? "bg-white" : "bg-gold-400"}`} /></span><span className={`font-display text-[1.7rem] font-semibold tracking-[-0.04em] ${inverse ? "text-white" : "text-brand-950"}`}>freshira</span></Link>;
+  return <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label="Freshira home"><span className={`relative grid h-10 w-10 place-items-center rounded-2xl shadow-soft transition duration-300 group-hover:-rotate-6 ${inverse ? "bg-gold-400 text-brand-950" : "bg-primary text-white"}`}><Leaf size={20} strokeWidth={2.5} /><span className={`absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full ${inverse ? "bg-white" : "bg-gold-400"}`} /></span><span className={`font-logo text-[2rem] font-bold leading-none tracking-[-0.06em] ${inverse ? "text-white" : "text-brand-950"}`}>freshira</span></Link>;
 }
 
 function NavLinks({ mobile = false, close }: { mobile?: boolean; close?: () => void }) {
@@ -35,13 +35,15 @@ export function Header() {
   useEffect(() => setOpen(false), [location.pathname]);
 
   return <header className="sticky top-0 z-50 relative overflow-hidden border-y border-black/15 bg-[#FAF8F5]/95 shadow-[0_8px_32px_-24px_rgba(0,0,0,.55)] backdrop-blur-xl">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden items-center justify-between px-3 text-black/50 md:flex lg:px-8">
-      {[Apple, Banana, Grape, Cherry, Carrot, Wheat, Citrus, Salad, Sprout].map((Icon, index) => <Icon key={index} size={index % 2 ? 22 : 25} strokeWidth={1.25} className="animate-[lineDrift_12s_ease-in-out_infinite]" style={{ animationDelay: `${index * 360}ms` }} />)}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 hidden text-black/50 md:block">
+      <span className="absolute left-[5%] top-2 flex -rotate-12 gap-3 animate-[lineDrift_11s_ease-in-out_infinite]"><Wheat size={23} strokeWidth={1.2} /><Sprout size={18} strokeWidth={1.2} /></span>
+      <span className="absolute left-[29%] bottom-1 flex rotate-6 gap-2 animate-[lineDrift_13s_ease-in-out_infinite_reverse]"><Apple size={21} strokeWidth={1.2} /><Cherry size={18} strokeWidth={1.2} /></span>
+      <span className="absolute right-[26%] top-1 flex -rotate-6 gap-2 animate-[lineDrift_12s_ease-in-out_infinite]"><Carrot size={22} strokeWidth={1.2} /><Salad size={19} strokeWidth={1.2} /></span>
+      <span className="absolute right-[5%] bottom-1 flex rotate-12 gap-3 animate-[lineDrift_14s_ease-in-out_infinite_reverse]"><Banana size={22} strokeWidth={1.2} /><Grape size={18} strokeWidth={1.2} /></span>
     </div>
-    <div aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 z-0 flex -translate-y-1/2 items-center gap-2 text-black/45 md:hidden">
-      <Leaf size={18} strokeWidth={1.25} className="animate-[lineDrift_10s_ease-in-out_infinite]" />
-      <Apple size={20} strokeWidth={1.25} className="animate-[lineDrift_12s_ease-in-out_infinite_reverse]" />
-      <Sprout size={18} strokeWidth={1.25} className="animate-[lineDrift_9s_ease-in-out_infinite]" />
+    <div aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 z-0 flex -translate-y-1/2 gap-2 text-black/45 md:hidden">
+      <Leaf size={18} strokeWidth={1.2} className="animate-[lineDrift_10s_ease-in-out_infinite]" />
+      <Sprout size={18} strokeWidth={1.2} className="animate-[lineDrift_12s_ease-in-out_infinite_reverse]" />
     </div>
     <div className="container relative z-10 flex h-[76px] items-center justify-between gap-4"><Logo /><NavLinks /><div className="flex items-center gap-1"><Link to="/products" className="grid h-10 w-10 place-items-center rounded-full text-brand-800 transition hover:bg-brand-100 hover:text-primary" aria-label="Search products"><Search size={18} /></Link><Link to="/wishlist" className="relative grid h-10 w-10 place-items-center rounded-full text-brand-800 transition hover:bg-brand-100 hover:text-primary" aria-label="Wishlist"><Heart size={18} /><span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold-400 px-1 text-[9px] font-bold text-brand-950">{wishlist.length}</span></Link><Link to="/cart" className="relative grid h-10 w-10 place-items-center rounded-full bg-primary text-white shadow-sm transition hover:bg-brand-700" aria-label="Cart"><ShoppingBag size={17} /><span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-gold-400 px-1 text-[9px] font-bold text-brand-950">{cartCount}</span></Link><button type="button" onClick={() => setOpen((value) => !value)} className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-brand-200 text-brand-800 lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>{open ? <X size={18} /> : <Menu size={19} />}</button></div></div>
     {open && <div className="border-t border-brand-100 bg-[#FAF8F5] px-4 py-4 shadow-card lg:hidden"><NavLinks mobile close={() => setOpen(false)} /><Link to="/contact" onClick={() => setOpen(false)} className="mt-3 block rounded-full bg-primary px-4 py-3 text-center text-sm font-bold text-white">Talk to Freshira</Link></div>}
