@@ -23,10 +23,10 @@ import {
   ProductDetailsPage,
   ProductsPage,
   ServicesPage,
-  TestimonialsPage,
 } from "./pages/FreshiraPages";
 import { PolicyPage } from "./pages/PolicyPage";
 import { WishlistPage } from "./pages/WishlistPage";
+import TestimonialsPage from "./pages/TestimonialsPage";
 
 const queryClient = new QueryClient();
 

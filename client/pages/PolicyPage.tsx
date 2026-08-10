@@ -7,7 +7,8 @@ const sharedContact: PolicySection = {
   id: "contact",
   title: "Contact and updates",
   body: [
-    "Questions about this policy or Freshira’s website can be submitted through the Contact page. Please avoid sending payment card details or other sensitive information through a general enquiry form.",
+    "Questions about this policy or Freshira’s website can be sent to support@freshira.com. Please avoid sending payment card details or other sensitive information through email or a general enquiry form.",
+    "Freshira India Private Limited is registered at SN.3A, Siddhata Apartment, Devalipada, Bolinj, Virar, Vasai, Palghar, Maharashtra – 401303, India.",
     "Freshira may revise these materials as its services, operational practices, or legal obligations change. The version displayed on this website applies from the date it is published.",
   ],
 };

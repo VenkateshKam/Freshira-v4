@@ -45,7 +45,7 @@ export const faqs: FAQCategory[] = [
       {
         question: "What are the delivery timelines?",
         answer:
-          "Delivery timelines vary by location and product category. Estimated timelines are shown during the demo checkout process.",
+          "Delivery timing is confirmed by Freshira after an order request and depends on the delivery address and product availability.",
       },
       {
         question: "Do you deliver to all locations?",
@@ -60,7 +60,7 @@ export const faqs: FAQCategory[] = [
       {
         question: "How do I place an order?",
         answer:
-          "Browse products, add items to your cart, and proceed through the checkout flow to place a demo order on this showcase platform.",
+          "Browse products, add items to your cart, and send an order request through checkout. Freshira will confirm availability, payment, and fulfilment by email.",
       },
       {
         question: "Can I modify an order after placing it?",
@@ -75,12 +75,12 @@ export const faqs: FAQCategory[] = [
       {
         question: "What payment methods are supported?",
         answer:
-          "This showcase supports demo selections for UPI, Credit/Debit Card, Net Banking and Cash on Delivery. No real payment processing occurs.",
+          "Payment options are confirmed by Freshira after your order request. Please do not include card or banking details in an email enquiry.",
       },
       {
         question: "Is my payment information secure?",
         answer:
-          "As this is a frontend showcase, no real payment information is collected or processed.",
+          "Freshira will confirm the available payment method directly before any payment is made. Never send complete card or banking details by email.",
       },
     ],
   },
@@ -140,7 +140,7 @@ export const faqs: FAQCategory[] = [
       {
         question: "How can I reach customer support?",
         answer:
-          "You can reach out via the Contact page using the details provided, including the contact form and WhatsApp option.",
+          "You can reach Freshira at support@freshira.com through the Contact page or by email.",
       },
     ],
   },

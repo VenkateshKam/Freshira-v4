@@ -112,7 +112,7 @@ export const blogs: BlogPost[] = [
     ],
     date: "2024-10-14",
     readTime: "4 min read",
-    image: "https://picsum.photos/seed/freshira-blog-7/1200/700",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85",
   },
   {
     id: 8,
@@ -126,7 +126,7 @@ export const blogs: BlogPost[] = [
     ],
     date: "2024-09-28",
     readTime: "5 min read",
-    image: "https://picsum.photos/seed/freshira-blog-8/1200/700",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
   },
   {
     id: 9,
@@ -140,7 +140,7 @@ export const blogs: BlogPost[] = [
     ],
     date: "2024-09-02",
     readTime: "3 min read",
-    image: "https://picsum.photos/seed/freshira-blog-9/1200/700",
+    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=85",
   },
   {
     id: 10,
@@ -154,7 +154,7 @@ export const blogs: BlogPost[] = [
     ],
     date: "2024-08-19",
     readTime: "4 min read",
-    image: "https://picsum.photos/seed/freshira-blog-10/1200/700",
+    image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85",
   },
 ];
 

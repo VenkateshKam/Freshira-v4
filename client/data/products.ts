@@ -1570,7 +1570,7 @@ const productSeed: Product[] = [
     "subcategory": "Toor Dal",
     "price": 125,
     "unit": "1kg",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Toor_dal_pakodas.JPG/960px-Toor_dal_pakodas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toor_dal.jpg?width=960",
     "rating": 4.6,
     "reviewCount": 196,
     "availability": "in-stock",
@@ -3907,7 +3907,7 @@ const productSeed: Product[] = [
     "subcategory": "Namkeen Mixture",
     "price": 130,
     "unit": "250g",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Milka_Oreo_Choco-Mix_Snack_Mix_3_%2832561285135%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "image": "https://images.pexels.com/photos/34270742/pexels-photo-34270742.jpeg?auto=compress&cs=tinysrgb&w=960",
     "rating": 4.9,
     "reviewCount": 205,
     "availability": "in-stock",
@@ -4112,7 +4112,7 @@ const productSeed: Product[] = [
     "subcategory": "Dish Wash Liquid",
     "price": 120,
     "unit": "1pc",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Soap_in_blue_dish.JPG/960px-Soap_in_blue_dish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Afwasmiddel.jpg?width=960",
     "rating": 4.8,
     "reviewCount": 50,
     "availability": "in-stock",
@@ -4153,7 +4153,7 @@ const productSeed: Product[] = [
     "subcategory": "Matchbox",
     "price": 120,
     "unit": "1pc",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Matchbox_window_manager_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_safety_wax_match_box_and_matches.JPG?width=960",
     "rating": 4.9,
     "reviewCount": 67,
     "availability": "in-stock",
@@ -4276,7 +4276,7 @@ const productSeed: Product[] = [
     "subcategory": "Soap",
     "price": 150,
     "unit": "1pc",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Lipid_Islands_on_Soap_Bubble.jpg/960px-Lipid_Islands_on_Soap_Bubble.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image": "https://images.pexels.com/photos/29502138/pexels-photo-29502138.jpeg?auto=compress&cs=tinysrgb&w=960",
     "rating": 4.6,
     "reviewCount": 118,
     "availability": "in-stock",
@@ -4802,7 +4802,7 @@ const productSeed: Product[] = [
   }
 ];
 
-export const products = productSeed.filter((product) => !["snacks", "household-essentials", "cleaning-products", "personal-care", "pulses"].includes(product.categorySlug) && !product.name.toLowerCase().includes("dal"));
+export const products = productSeed.filter((product) => product.categorySlug !== "pulses" && !product.name.toLowerCase().includes("dal"));
 export const featuredProducts = products.filter((product) => product.featured);
 export const bestSellerProducts = [...products].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
 export const newArrivalProducts = products.slice(0, 4);
