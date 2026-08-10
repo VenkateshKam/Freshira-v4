@@ -4802,7 +4802,7 @@ const productSeed: Product[] = [
   }
 ];
 
-export const products = productSeed;
+export const products = productSeed.filter((product) => product.categorySlug !== "pulses" && !product.name.toLowerCase().includes("dal"));
 export const featuredProducts = products.filter((product) => product.featured);
 export const bestSellerProducts = [...products].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
 export const newArrivalProducts = products.slice(0, 4);
